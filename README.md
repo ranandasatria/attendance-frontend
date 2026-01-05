@@ -1,3 +1,5 @@
+
+
 # Attendance Management System – Frontend
 
 A modern, responsive frontend built with **React + Vite + Tailwind CSS** for the Attendance Employee Management API. Features role-based UI with clean, product-grade design inspired by modern SaaS tools.
@@ -64,6 +66,19 @@ src/
 └── App.jsx                   # Route configuration
 ```
 
+## Application Routes
+
+| Path | Access | Description |
+|------|--------|-------------|
+| `/home` | Public | Landing page |
+| `/login` | Public | User login |
+| `/register` | Public | User registration |
+| `/dashboard` | Protected (EMPLOYEE/HR)| Role-based dashboard |
+| `/check-in` | Protected (EMPLOYEE/HR) | Check-in with photo |
+| `/my-attendance` | Protected (EMPLOYEE/HR) | View own attendance |
+| `/attendance` | Protected (HR) | All attendance records |
+| `/employees` | Protected (HR) | Employee management |
+
 ## API Integration
 
 This frontend connects to the NestJS backend API:
@@ -73,7 +88,8 @@ This frontend connects to the NestJS backend API:
 | POST | `/auth/login` | Login |
 | POST | `/auth/register` | Register |
 | POST | `/attendance/check-in` | Check-in with photo |
-| GET | `/attendance` | Get attendance records |
+| GET | `/attendance` | Get all attendance records |
+| GET | `/attendance/my-attendance` | Get own attendance records |
 | GET | `/employees` | Get employees |
 | POST | `/employees` | Create employee |
 | PATCH | `/employees/:id` | Update employee |
